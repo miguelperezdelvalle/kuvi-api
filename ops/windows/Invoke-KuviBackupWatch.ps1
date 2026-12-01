@@ -8,9 +8,10 @@ if ($TestNotification) {
   $kuviResult=[pscustomobject]@{ok=$true;notification='test';codes=@()}
 } else {
   try {
-    $kuviRaw=& (Join-Path $env:ProgramFiles 'nodejs\node.exe') "$kuviRoot\backup-observer.mjs" "$kuviRoot\monitor-config.json" 2>&1
-    $kuviExit=$LASTEXITCODE
-    $kuviResult=($kuviRaw -join "`n") | ConvertFrom-Json
+    . "$kuviRoot\Invoke-KuviBackupNode.ps1"
+    $kuviRun=Invoke-KuviBackupNode -ScriptName backup-observer.mjs -ConfigName monitor-config.json -TimeoutSeconds 180
+    $kuviExit=$kuviRun.ExitCode
+    $kuviResult=$kuviRun.Output | ConvertFrom-Json
     if($kuviExit -eq 1 -or -not $kuviResult.checkedAt){
       $kuviResult=[pscustomobject]@{ok=$false;notification='problem';codes=@('OBSERVER_EXECUTION_FAILED')}
     }
