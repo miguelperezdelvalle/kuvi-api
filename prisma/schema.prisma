@@ -17,6 +17,7 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  clinicalHistoryBackups ClinicalHistoryBackup[]
   documentBackups DocumentBackup[]
   documentBackupVault DocumentBackupVault?
   medications Medication[]
@@ -405,4 +406,14 @@ model DocumentBackup {
   createdAt DateTime @default(now())
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@id([userId, documentId])
+}
+model ClinicalHistoryBackup {
+  userId String
+  backupId String
+  content Bytes
+  sha256 String
+  sizeBytes Int
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  @@id([userId, backupId])
 }

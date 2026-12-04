@@ -4,7 +4,7 @@ export const names = Object.freeze({owner:'kuvi_owner', app:'kuvi_app', backup:'
   migration:'kuvi_migrator', restore:'kuvi_restore_operator', restoreOwner:'kuvi_restore_owner'});
 export const readOnlyTables = Object.freeze(['DoctorApproval','DoctorApprovalEvent','QuestionnaireQuestion']);
 export const writeTables = Object.freeze(['Appointment','AppointmentClinicalNote','AppointmentEvent',
-  'AppointmentOperation','AuthRefreshToken','AuthSession','DocumentBackup','DocumentBackupVault',
+  'AppointmentOperation','AuthRefreshToken','AuthSession','ClinicalHistoryBackup','DocumentBackup','DocumentBackupVault',
   'MedicalHistoryNote','Medication','MedicationIntake','MedicationOperation','MedicationStockMovement',
   'MedicationTreatment','PatientDoctorGrant','PatientDoctorGrantEvent','PatientProfile','Physician',
   'PhysicianSource','Prescription','QuestionnaireAnswer','SharedAccess','User']);

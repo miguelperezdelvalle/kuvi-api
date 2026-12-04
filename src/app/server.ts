@@ -1,3 +1,4 @@
+import { historyBackupsRoutes } from '../modules/history-backups/history-backups.routes.js';
 import { documentsRoutes } from '../modules/documents/documents.routes.js';
 import { medicationsRoutes } from '../modules/medications/medications.routes.js';
 import { appointmentsRoutes } from '../modules/appointments/appointments.routes.js';
@@ -64,6 +65,7 @@ async function buildApp() {
   await app.register(doctorRoutes, { prefix: '/doctor' });
   await app.register(medicationsRoutes, { prefix: '/medications' });
   await app.register(documentsRoutes, { prefix: '/documents' });
+  await app.register(historyBackupsRoutes, { prefix: '/history-backups' });
   await app.register(appointmentsRoutes, { prefix: '/appointments' });
   await app.register(physiciansRoutes, { prefix: '/physicians' });
   return app;

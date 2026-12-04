@@ -7,7 +7,7 @@ import {Client} from 'pg';
 import {purposeUrl} from './database-profiles.mjs';
 import {identifier,literal,names} from './database-policy.mjs';
 
-const allowed=['sessions','clinical-access','appointments','medications','physicians','documents'];
+const allowed=['history-backups','sessions','clinical-access','appointments','medications','physicians','documents'];
 async function main() {
   const suite=process.argv[2];
   if(!allowed.includes(suite)||process.argv.length!==3)throw Error('INVALID_TEST_SUITE');

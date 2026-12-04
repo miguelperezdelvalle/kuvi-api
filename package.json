@@ -27,7 +27,8 @@
     "db:migrate:status": "node ops/db-command.mjs migrate-status",
     "test:backups": "node --test tests/backup.test.mjs",
     "test:db-permissions": "node tests/run-database-permissions.mjs",
-    "db:permissions:audit": "node ops/database-bootstrap.mjs audit"
+    "db:permissions:audit": "node ops/database-bootstrap.mjs audit",
+    "test:history-backups": "node ops/db-tests.mjs history-backups"
   },
   "repository": {
     "type": "git",
